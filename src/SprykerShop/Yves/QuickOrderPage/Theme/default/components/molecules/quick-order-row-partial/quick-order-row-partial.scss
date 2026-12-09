@@ -7,6 +7,11 @@
             @include quick-order-page-quick-order-row-partial-base-hook;
         }
 
+        &__product-details {
+            margin-left: calc(-4 / 7 * 100%);
+            padding: 0 0.5rem 0.5rem;
+        }
+
         &__message {
             padding: 0.5rem;
             background-color: $setting-color-white;

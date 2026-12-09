@@ -15,4 +15,11 @@ interface QuickOrderItemPluginExecutorInterface
     public function applyQuickOrderItemFilterPluginsOnQuickOrder(QuickOrderTransfer $quickOrderTransfer): QuickOrderTransfer;
 
     public function applyQuickOrderItemFilterPluginsOnQuickOrderItem(QuickOrderItemTransfer $quickOrderItemTransfer): QuickOrderItemTransfer;
+
+    /**
+     * @param list<\Generated\Shared\Transfer\QuickOrderItemTransfer> $quickOrderItemTransfers
+     *
+     * @return list<\Generated\Shared\Transfer\QuickOrderItemTransfer>
+     */
+    public function executeQuickOrderItemCollectionExpanderPlugins(array $quickOrderItemTransfers): array;
 }

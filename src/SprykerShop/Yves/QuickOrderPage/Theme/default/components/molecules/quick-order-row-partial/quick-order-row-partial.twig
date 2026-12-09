@@ -132,6 +132,18 @@
         </div>
     {% endblock %}
 
+    {% block productDetails %}
+        {% if product.customerItemNumber is defined and product.customerItemNumber is not empty %}
+            <div class="quick-order-row-partial__product-details">
+                {% include molecule('customer-item-number-quick-order-item', 'ProductExperienceManagement') ignore missing with {
+                    data: {
+                        customerItemNumber: product.customerItemNumber,
+                    },
+                } only %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
     {% block messages %}
         {% if data.messages is not empty %}
             {% for message in data.messages %}

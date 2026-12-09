@@ -64,6 +64,8 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 
 /**
  * @method \SprykerShop\Yves\QuickOrderPage\QuickOrderPageConfig getConfig()
+ *
+ * @SuppressWarnings("PHPMD.ExcessiveClassComplexity")
  */
 class QuickOrderPageFactory extends AbstractFactory
 {
@@ -237,6 +239,14 @@ class QuickOrderPageFactory extends AbstractFactory
     }
 
     /**
+     * @return array<\SprykerShop\Yves\QuickOrderPageExtension\Dependency\Plugin\QuickOrderItemCollectionExpanderPluginInterface>
+     */
+    public function getQuickOrderItemCollectionExpanderPlugins(): array
+    {
+        return $this->getProvidedDependency(QuickOrderPageDependencyProvider::PLUGINS_QUICK_ORDER_ITEM_COLLECTION_EXPANDER);
+    }
+
+    /**
      * @return array<\SprykerShop\Yves\QuickOrderPageExtension\Dependency\Plugin\QuickOrderUploadedFileParserStrategyPluginInterface>
      */
     public function getQuickOrderUploadedFileParserPlugins(): array
@@ -311,6 +321,7 @@ class QuickOrderPageFactory extends AbstractFactory
     {
         return new QuickOrderItemPluginExecutor(
             $this->getQuickOrderItemFilterPlugins(),
+            $this->getQuickOrderItemCollectionExpanderPlugins(),
         );
     }
 

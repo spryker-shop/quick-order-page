@@ -600,7 +600,7 @@ class QuickOrderController extends AbstractController
             }
         }
 
-        return $quickOrderItems;
+        return $this->executeQuickOrderItemCollectionExpanderPlugins($quickOrderItems);
     }
 
     /**
@@ -624,7 +624,19 @@ class QuickOrderController extends AbstractController
                 ->parse($data[UploadOrderForm::FIELD_FILE_UPLOAD_ORDER]);
         }
 
-        return $quickOrderItems;
+        return $this->executeQuickOrderItemCollectionExpanderPlugins($quickOrderItems);
+    }
+
+    /**
+     * @param array<\Generated\Shared\Transfer\QuickOrderItemTransfer> $quickOrderItems
+     *
+     * @return array<\Generated\Shared\Transfer\QuickOrderItemTransfer>
+     */
+    protected function executeQuickOrderItemCollectionExpanderPlugins(array $quickOrderItems): array
+    {
+        return $this->getFactory()
+            ->createQuickOrderItemPluginExecutor()
+            ->executeQuickOrderItemCollectionExpanderPlugins(array_values($quickOrderItems));
     }
 
     /**

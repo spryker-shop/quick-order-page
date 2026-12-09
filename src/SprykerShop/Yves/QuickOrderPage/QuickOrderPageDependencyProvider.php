@@ -94,6 +94,8 @@ class QuickOrderPageDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const PLUGINS_QUICK_ORDER_ITEM_FILTER = 'PLUGINS_QUICK_ORDER_ITEM_FILTER';
 
+    public const string PLUGINS_QUICK_ORDER_ITEM_COLLECTION_EXPANDER = 'PLUGINS_QUICK_ORDER_ITEM_COLLECTION_EXPANDER';
+
     /**
      * @var string
      */
@@ -160,6 +162,7 @@ class QuickOrderPageDependencyProvider extends AbstractBundleDependencyProvider
         $container = $this->addQuickOrderFormHandlerStrategyPlugins($container);
         $container = $this->addQuickOrderFormAdditionalDataColumnProviderPlugins($container);
         $container = $this->addQuickOrderItemFilterPlugins($container);
+        $container = $this->addQuickOrderItemCollectionExpanderPlugins($container);
         $container = $this->addProductStorageClient($container);
         $container = $this->addPriceProductStorageClient($container);
         $container = $this->addProductQuantityStorageClient($container);
@@ -327,6 +330,15 @@ class QuickOrderPageDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
+    protected function addQuickOrderItemCollectionExpanderPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_QUICK_ORDER_ITEM_COLLECTION_EXPANDER, function () {
+            return $this->getQuickOrderItemCollectionExpanderPlugins();
+        });
+
+        return $container;
+    }
+
     protected function addQuickOrderFormAdditionalDataColumnProviderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_QUICK_ORDER_FORM_COLUMN, function () {
@@ -419,6 +431,16 @@ class QuickOrderPageDependencyProvider extends AbstractBundleDependencyProvider
      * @return array<\SprykerShop\Yves\QuickOrderPageExtension\Dependency\Plugin\QuickOrderItemFilterPluginInterface>
      */
     protected function getQuickOrderItemFilterPlugins(): array
+    {
+        return [];
+    }
+
+    /**
+     * @api
+     *
+     * @return array<\SprykerShop\Yves\QuickOrderPageExtension\Dependency\Plugin\QuickOrderItemCollectionExpanderPluginInterface>
+     */
+    protected function getQuickOrderItemCollectionExpanderPlugins(): array
     {
         return [];
     }

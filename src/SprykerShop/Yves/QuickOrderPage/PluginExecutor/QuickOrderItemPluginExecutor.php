@@ -19,11 +19,36 @@ class QuickOrderItemPluginExecutor implements QuickOrderItemPluginExecutorInterf
     protected $quickOrderItemFilterPlugins;
 
     /**
-     * @param array<\SprykerShop\Yves\QuickOrderPageExtension\Dependency\Plugin\QuickOrderItemFilterPluginInterface> $quickOrderItemFilterPlugins
+     * @var array<\SprykerShop\Yves\QuickOrderPageExtension\Dependency\Plugin\QuickOrderItemCollectionExpanderPluginInterface>
      */
-    public function __construct(array $quickOrderItemFilterPlugins)
+    protected array $quickOrderItemCollectionExpanderPlugins;
+
+    /**
+     * @param array<\SprykerShop\Yves\QuickOrderPageExtension\Dependency\Plugin\QuickOrderItemFilterPluginInterface> $quickOrderItemFilterPlugins
+     * @param array<\SprykerShop\Yves\QuickOrderPageExtension\Dependency\Plugin\QuickOrderItemCollectionExpanderPluginInterface> $quickOrderItemCollectionExpanderPlugins
+     */
+    public function __construct(array $quickOrderItemFilterPlugins, array $quickOrderItemCollectionExpanderPlugins = [])
     {
         $this->quickOrderItemFilterPlugins = $quickOrderItemFilterPlugins;
+        $this->quickOrderItemCollectionExpanderPlugins = $quickOrderItemCollectionExpanderPlugins;
+    }
+
+    /**
+     * @param list<\Generated\Shared\Transfer\QuickOrderItemTransfer> $quickOrderItemTransfers
+     *
+     * @return list<\Generated\Shared\Transfer\QuickOrderItemTransfer>
+     */
+    public function executeQuickOrderItemCollectionExpanderPlugins(array $quickOrderItemTransfers): array
+    {
+        if ($quickOrderItemTransfers === []) {
+            return $quickOrderItemTransfers;
+        }
+
+        foreach ($this->quickOrderItemCollectionExpanderPlugins as $quickOrderItemCollectionExpanderPlugin) {
+            $quickOrderItemTransfers = $quickOrderItemCollectionExpanderPlugin->expand($quickOrderItemTransfers);
+        }
+
+        return $quickOrderItemTransfers;
     }
 
     public function applyQuickOrderItemFilterPluginsOnQuickOrder(QuickOrderTransfer $quickOrderTransfer): QuickOrderTransfer
